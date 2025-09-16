@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Interconnections Between Crude Oil and Key Commodities</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS for theme and effects -->
+    <style>
+        body {
+            background-color: #0d0d1a;
+            color: #e0e0e0;
+            font-family: 'Roboto', sans-serif;
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .neon-text {
+            color: #00f2ff;
+            text-shadow: 0 0 5px #00f2ff, 0 0 10px #00f2ff, 0 0 20px #00f2ff, 0 0 40px #00f2ff;
+        }
+        /* New subtle neon effect for section headers */
+        .subtle-neon-text {
+            color: #00f2ff;
+            text-shadow: 0 0 8px rgba(0, 242, 255, 0.7);
+        }
+        .neon-border {
+            border: 1px solid #00f2ff;
+            box-shadow: 0 0 5px #00f2ff, inset 0 0 5px #00f2ff;
+        }
+        .neon-hover-item {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .neon-hover-item:hover {
+            background-color: rgba(0, 242, 255, 0.05);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.2);
+            border-color: #00f2ff;
+        }
+        .glass-card {
+            background: rgba(10, 10, 25, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 1rem;
+        }
+        .scroll-target {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-target.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00f2ff;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00c1d1;
+        }
+        table th, table td {
+            border-color: rgba(0, 242, 255, 0.2);
+        }
+        .plot-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            background-color: #1a1a2e; /* A dark background for the images */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-opacity-80 backdrop-blur-md sticky top-0 z-50 glass-card mx-2 md:mx-4 my-2">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold font-orbitron text-white">Commodity Analysis</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#introduction" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium neon-hover-item border border-transparent">Introduction</a>
+                        <a href="#methodology" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium neon-hover-item border border-transparent">Methodology</a>
+                        <a href="#results" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium neon-hover-item border border-transparent">Results</a>
+                        <a href="#charts" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium neon-hover-item border border-transparent">DCC Charts</a>
+                        <a href="#downloads" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium neon-hover-item border border-transparent">Downloads</a>
+                        <a href="#conclusion" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium neon-hover-item border border-transparent">Conclusion</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Hero Section -->
+        <section class="text-center my-16 scroll-target">
+            <h1 class="text-4xl md:text-6xl font-extrabold font-orbitron mb-4 text-white">Dynamic Interconnections</h1>
+            <h2 class="text-2xl md:text-4xl font-bold font-orbitron mb-6 neon-text">Crude Oil & Key Commodities</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-400 mb-8">A Volatility and Correlation Analysis Using DCC-GARCH</p>
+            <div class="flex flex-col md:flex-row justify-center items-center md:space-x-8 text-gray-300">
+                <span class="mb-2 md:mb-0 font-bold text-white">Nishanth Kumar</span>
+                <span class="mb-2 md:mb-0">Vignesh Kamath Sevgur</span>
+                <span>Akash A Shetty</span>
+            </div>
+            <p class="mt-4 text-sm text-gray-500">Under the guidance of Dr. Shekhar Mishra</p>
+        </section>
+
+        <!-- Abstract -->
+        <section class="my-16 scroll-target">
+            <div class="glass-card p-8 neon-hover-item border border-transparent">
+                <h3 class="text-2xl font-bold font-orbitron mb-4 subtle-neon-text">Abstract</h3>
+                <p class="text-gray-300 leading-relaxed">
+                    This study explores the relationship between crude oil and five key commodities—Gold, Copper, Silver, Zinc, and Aluminium—using the DCC-GARCH model. Analyzing daily futures pricing data from June 2015 to November 2024, the research captures both short-run volatility and long-term trends. The findings reveal differing volatility transmissions between crude oil and these commodities. Oil price shocks elicit a strong short-run response from Zinc, with Aluminium and Copper also showing significant sensitivities. Gold and Silver remain more stable, consistent with their safe-haven roles. Aluminium and Zinc exhibit the highest combined persistence, linked to their energy-intensive production. These insights are crucial for investors, policymakers, and industrial stakeholders for developing hedging strategies, portfolio diversification, and making informed decisions in volatile market conditions.
+                </p>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section id="introduction" class="my-16 scroll-target">
+            <h2 class="text-3xl font-bold font-orbitron text-center mb-8 text-white">Introduction</h2>
+            <div class="space-y-6 text-gray-300 leading-relaxed">
+                <p>Commodity markets form the bedrock of the global economy, with price movements impacting nearly every industry. Oil, gold, silver, aluminium, copper, and zinc are particularly significant due to their industrial applications, investment functions, and sensitivity to macroeconomic shifts. The prices of these commodities are not just driven by supply and demand but also serve as indicators of economic health, reflecting trends in production, consumption, and investment.</p>
+                <p>Oil is a cornerstone of energy production and manufacturing, while gold serves a dual role as a tangible asset in industries like jewelry and a safe-haven financial instrument. Base metals like aluminium, zinc, and copper are fundamental drivers of industrial progress, essential for construction, transportation, and technology. The interconnectedness of these markets means that price changes in one can create ripple effects across others, highlighting the importance of understanding their dynamic relationships.</p>
+                <p>Conventional models often fail to capture the time-varying nature of these relationships, especially during crises. The DCC-GARCH model overcomes these limitations by allowing for the estimation of dynamic, time-varying correlations, providing a richer understanding of how these markets interact and co-move through different economic cycles.</p>
+            </div>
+        </section>
+
+        <!-- Research Methodology -->
+        <section id="methodology" class="my-16 scroll-target">
+             <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold font-orbitron text-center mb-8 text-white">Research Methodology</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-bold font-orbitron mb-4 subtle-neon-text">Objective</h3>
+                        <p class="text-gray-300">This paper explores short and long-run volatility spillovers between crude oil and five key commodities (Silver, Aluminium, Copper, Zinc, and Gold) using the DCC-GARCH framework. It aims to characterize the sensitivity, persistence, and economic relevance of these relationships for investors and policymakers.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold font-orbitron mb-4 subtle-neon-text">Model Building: DCC-GARCH</h3>
+                        <p class="text-gray-300 mb-4">The return on a commodity price is calculated as:
+                            <code class="block bg-gray-900 p-4 rounded-lg my-2 text-cyan-400 font-mono">
+                                R<sub>Gt</sub> = 100 * log(P<sub>t</sub> / P<sub>t-1</sub>)
+                            </code>
+                        The Dynamic Conditional Correlation (DCC) GARCH model breaks down the conditional covariance matrix into time-varying correlation and standard deviation matrices, allowing for a dynamic analysis of market interconnections.</p>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- Results -->
+        <section id="results" class="my-16 scroll-target">
+            <h2 class="text-3xl font-bold font-orbitron text-center mb-8 text-white">Data & Results</h2>
+            
+            <!-- Table 1: Descriptive Statistics -->
+            <div class="mb-12 scroll-target">
+                <h3 class="text-xl font-bold font-orbitron mb-4 subtle-neon-text">Descriptive Statistics of Return Series</h3>
+                <div class="overflow-x-auto glass-card p-4">
+                    <table class="w-full text-left whitespace-nowrap">
+                        <thead>
+                            <tr class="font-bold border-b">
+                                <th class="p-3">Commodity</th><th class="p-3">Mean</th><th class="p-3">Std Dev</th><th class="p-3">Min</th><th class="p-3">Max</th><th class="p-3">Skewness</th><th class="p-3">Kurtosis</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Oil</td><td class="p-3">0.0046</td><td class="p-3">2.2184</td><td class="p-3">-55.90</td><td class="p-3">47.64</td><td class="p-3">-2.93</td><td class="p-3">269.12</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Silver</td><td class="p-3">0.0066</td><td class="p-3">0.4041</td><td class="p-3">-3.21</td><td class="p-3">2.50</td><td class="p-3">-0.50</td><td class="p-3">11.19</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Aluminium</td><td class="p-3">0.3283</td><td class="p-3">30.3874</td><td class="p-3">-405</td><td class="p-3">158.0</td><td class="p-3">-1.35</td><td class="p-3">23.16</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Copper</td><td class="p-3">0.0006</td><td class="p-3">0.0493</td><td class="p-3">-0.25</td><td class="p-3">0.30</td><td class="p-3">-0.05</td><td class="p-3">5.95</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Zinc</td><td class="p-3">0.0972</td><td class="p-3">24.5962</td><td class="p-3">-231</td><td class="p-3">182.0</td><td class="p-3">-0.21</td><td class="p-3">21.22</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Gold</td><td class="p-3">0.6346</td><td class="p-3">15.8163</td><td class="p-3">-97.10</td><td class="p-3">93.20</td><td class="p-3">-0.39</td><td class="p-3">7.52</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Table 4: DCC-GARCH Results -->
+            <div class="scroll-target">
+                <h3 class="text-xl font-bold font-orbitron mb-4 subtle-neon-text">DCC-GARCH Results</h3>
+                <div class="overflow-x-auto glass-card p-4">
+                     <table class="w-full text-left whitespace-nowrap">
+                        <thead>
+                            <tr class="font-bold border-b">
+                                <th class="p-3">Commodity Pair</th><th class="p-3">Alpha (Short-run)</th><th class="p-3">Beta (Long-run)</th><th class="p-3">Alpha + Beta (Persistence)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Oil & Silver</td><td class="p-3">0.0274</td><td class="p-3">0.8738</td><td class="p-3">0.9012</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Oil & Aluminium</td><td class="p-3">0.0524</td><td class="p-3">0.9327</td><td class="p-3">0.9851</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Oil & Copper</td><td class="p-3">0.0594</td><td class="p-3">0.7548</td><td class="p-3">0.8142</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Oil & Zinc</td><td class="p-3">0.1763</td><td class="p-3">0.7988</td><td class="p-3">0.9751</td></tr>
+                            <tr class="hover:bg-gray-800 transition-colors duration-200"><td class="p-3">Oil & Gold</td><td class="p-3">0.0297</td><td class="p-3">0.8750</td><td class="p-3">0.9047</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-gray-400 mt-4 leading-relaxed">
+                    The results show Zinc is most sensitive to short-run oil volatility (highest Alpha). Aluminium shows the strongest long-term persistence (highest Beta), indicating a lasting effect of volatility shocks. Copper reacts quickly to shocks but has the lowest overall persistence. Gold and Silver show low short-run sensitivity and high persistence, confirming their roles as more stable assets.
+                </p>
+            </div>
+        </section>
+        
+        <!-- DCC Correlation Charts -->
+        <section id="charts" class="my-16 scroll-target">
+            <h2 class="text-3xl font-bold font-orbitron text-center mb-8 text-white">Dynamic Conditional Correlation Charts</h2>
+            <p class="text-center text-gray-400 max-w-3xl mx-auto mb-8">
+                These charts display the time-varying conditional correlation between Crude Oil and each key commodity, as calculated by the DCC-GARCH model. They visualize how the strength of the relationship between the assets fluctuates over time in response to market conditions.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Plot 1: Oil & Silver -->
+                <div class="glass-card p-4 neon-hover-item border border-transparent flex flex-col items-center">
+                    <h4 class="text-lg font-orbitron mb-2 text-cyan-300">1. DCC: Oil - Silver</h4>
+                    <img src="Screenshot 2025-09-16 183316.png" alt="DCC Plot of Oil and Silver" class="plot-image">
+                </div>
+                <!-- Plot 2: Oil & Aluminum -->
+                <div class="glass-card p-4 neon-hover-item border border-transparent flex flex-col items-center">
+                    <h4 class="text-lg font-orbitron mb-2 text-cyan-300">2. DCC: Oil - Aluminum</h4>
+                    <img src="Screenshot 2025-09-16 183340.png" alt="DCC Plot of Oil and Aluminum" class="plot-image">
+                </div>
+                <!-- Plot 3: Oil & Copper -->
+                <div class="glass-card p-4 neon-hover-item border border-transparent flex flex-col items-center">
+                    <h4 class="text-lg font-orbitron mb-2 text-cyan-300">3. DCC: Oil - Copper</h4>
+                    <img src="Screenshot 2025-09-16 183417.png" alt="DCC Plot of Oil and Copper" class="plot-image">
+                </div>
+                <!-- Plot 4: Oil & Zinc -->
+                <div class="glass-card p-4 neon-hover-item border border-transparent flex flex-col items-center">
+                    <h4 class="text-lg font-orbitron mb-2 text-cyan-300">4. DCC: Oil - Zinc</h4>
+                    <img src="Screenshot 2025-09-16 183429.png" alt="DCC Plot of Oil and Zinc" class="plot-image">
+                </div>
+                <!-- Plot 5: Oil & Gold -->
+                <div class="glass-card p-4 neon-hover-item border border-transparent flex flex-col items-center">
+                    <h4 class="text-lg font-orbitron mb-2 text-cyan-300">5. DCC: Oil - Gold</h4>
+                    <img src="Screenshot 2025-09-16 183438.png" alt="DCC Plot of Oil and Gold" class="plot-image">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Downloads Section -->
+        <section id="downloads" class="my-16 scroll-target">
+            <h2 class="text-3xl font-bold font-orbitron text-center mb-8 text-white">Downloads</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <a href="Final 3d sem project together.pdf" download class="glass-card neon-hover-item border border-transparent px-6 py-3 rounded-lg flex items-center space-x-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span class="font-semibold">Download Term Paper (.pdf)</span>
+                </a>
+                <a href="METALS DATA.csv" download class="glass-card neon-hover-item border border-transparent px-6 py-3 rounded-lg flex items-center space-x-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                    </svg>
+                    <span class="font-semibold">Download Dataset (.csv)</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section id="conclusion" class="my-16 scroll-target">
+             <div class="glass-card p-8 neon-hover-item border border-transparent">
+                <h2 class="text-3xl font-bold font-orbitron text-center mb-8 text-white">Conclusion</h2>
+                <p class="text-gray-300 leading-relaxed max-w-4xl mx-auto">
+                    This analysis, using the DCC-GARCH model, successfully highlights the complex, dynamic relationships between crude oil and key commodities. The findings demonstrate that Zinc is highly responsive to short-term oil price shocks, while Aluminium and Copper also show significant sensitivity. In contrast, Gold and Silver exhibit more stability, reinforcing their status as safe-haven assets.
+                </p>
+                <p class="text-gray-300 leading-relaxed max-w-4xl mx-auto mt-4">
+                    Aluminium and Zinc show the most persistent volatility relationship with oil, driven by energy-intensive production and industrial demand cycles. Gold remains a reliable hedge against economic uncertainty, being minimally affected by oil market fluctuations. These insights are invaluable for investors aiming to build resilient portfolios, for policymakers anticipating market trends, and for industries managing risk associated with commodity price volatility. Understanding these interdependencies is critical for navigating the increasingly complex global energy and commodity markets.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>Minor Project II [MSCBA 6304] | Department of Commerce, Manipal Academy of Higher Education</p>
+            <p class="text-sm mt-2">Project by Nishanth Kumar, Vignesh Kamath Sevgur, & Akash A Shetty (2024)</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Scroll Animation Logic
+        const targets = document.querySelectorAll('.scroll-target');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        targets.forEach(target => {
+            observer.observe(target);
+        });
+    </script>
+
+</body>
+</html>
+
